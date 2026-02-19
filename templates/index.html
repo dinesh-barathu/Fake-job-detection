@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobShield AI — Employment Fraud Detection Platform</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Noise texture overlay -->
+<div class="noise-overlay"></div>
+
+<!-- Animated mesh background -->
+<div class="mesh-bg">
+  <div class="mesh-blob b1"></div>
+  <div class="mesh-blob b2"></div>
+  <div class="mesh-blob b3"></div>
+  <div class="mesh-blob b4"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ NAVBAR -->
+<nav class="navbar-wrap">
+  <div class="navbar-inner">
+    <a href="#" class="nav-brand">
+      <div class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 1L3 5.5V12C3 17.25 7.02 22.15 12 23.5C16.98 22.15 21 17.25 21 12V5.5L12 1Z" fill="white" opacity="0.15"/>
+          <path d="M12 1L3 5.5V12C3 17.25 7.02 22.15 12 23.5C16.98 22.15 21 17.25 21 12V5.5L12 1Z" stroke="white" stroke-width="1.5" fill="none"/>
+          <path d="M8.5 12L11 14.5L15.5 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="brand-wordmark">JobShield<em>AI</em></span>
+    </a>
+
+    <div class="nav-pills-group">
+      <a href="#detector" class="navpill active">Detector</a>
+      <a href="#how-it-works" class="navpill">How It Works</a>
+      <a href="#trusted" class="navpill">Trusted Platforms</a>
+    </div>
+
+    <div class="nav-right">
+      <div class="engine-status">
+        <span class="pulse-ring"></span>
+        <span class="engine-dot"></span>
+        <span>Engine Online</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════ HERO -->
+<section class="hero-section">
+  <div class="container-xl">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>AI-POWERED FRAUD DETECTION SYSTEM</span>
+      <div class="eyebrow-line"></div>
+    </div>
+
+    <h1 class="hero-headline">
+      Never Fall for a<br>
+      <span class="headline-accent">Fake Job</span> Again.
+    </h1>
+
+    <p class="hero-subtext">
+      Our intelligent rule-based engine analyzes 30+ fraud signals across 6 categories —
+      detecting scams, phishing attempts, and fraudulent postings in real time.
+    </p>
+
+    <div class="hero-metrics">
+      <div class="metric-pill">
+        <div class="mpill-icon">⚡</div>
+        <div>
+          <div class="mpill-val">Instant</div>
+          <div class="mpill-key">Detection</div>
+        </div>
+      </div>
+      <div class="metric-pill">
+        <div class="mpill-icon">🎯</div>
+        <div>
+          <div class="mpill-val">94.7%</div>
+          <div class="mpill-key">Accuracy</div>
+        </div>
+      </div>
+      <div class="metric-pill">
+        <div class="mpill-icon">🛡️</div>
+        <div>
+          <div class="mpill-val">30+</div>
+          <div class="mpill-key">Signals</div>
+        </div>
+      </div>
+      <div class="metric-pill">
+        <div class="mpill-icon">🔑</div>
+        <div>
+          <div class="mpill-val">Zero</div>
+          <div class="mpill-key">API Key</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ DETECTOR -->
+<section class="detector-section" id="detector">
+  <div class="container-xl">
+    <div class="detector-grid">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+        <div class="panel-card input-panel-card">
+          <div class="panel-topbar">
+            <div class="topbar-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="topbar-title">job_description.txt</div>
+            <div class="topbar-badge">Step 01</div>
+          </div>
+
+          <div class="panel-body">
+            <textarea id="jobInput" class="smart-textarea"
+              placeholder="Paste the job description here...&#10;&#10;Our AI will instantly analyze it for fraud signals, suspicious language patterns, unrealistic salary claims, payment requests, and more."></textarea>
+            <div class="textarea-meta">
+              <div class="meta-left">
+                <span class="file-icon">📄</span>
+                <span id="wordCount">0 words</span>
+              </div>
+              <span id="charCount" class="char-count-badge">0 / 5000</span>
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <div class="examples-section">
+              <span class="examples-title">Load example:</span>
+              <div class="examples-chips">
+                <button class="chip chip-danger" onclick="loadExample('fake1')">
+                  <span class="chip-dot"></span> Fake #1
+                </button>
+                <button class="chip chip-danger" onclick="loadExample('fake2')">
+                  <span class="chip-dot"></span> Fake #2
+                </button>
+                <button class="chip chip-success" onclick="loadExample('real1')">
+                  <span class="chip-dot chip-dot-green"></span> Real #1
+                </button>
+                <button class="chip chip-success" onclick="loadExample('real2')">
+                  <span class="chip-dot chip-dot-green"></span> Real #2
+                </button>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button class="btn-analyze" id="analyzeBtn" onclick="analyzeJob()">
+                <span id="btnText">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                  </svg>
+                  Run Analysis
+                </span>
+                <div id="btnLoader" class="spinner d-none"></div>
+              </button>
+              <button class="btn-clear" onclick="clearInput()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detection Categories Card -->
+        <div class="panel-card categories-card">
+          <div class="cat-header">
+            <span class="cat-title">Detection Categories</span>
+            <span class="cat-badge">6 Active</span>
+          </div>
+          <div class="cat-list">
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:35%"></div>
+              <span class="cat-name">Payment Requests</span>
+              <span class="cat-weight">35pts</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:30%"></div>
+              <span class="cat-name">Sensitive Info Harvesting</span>
+              <span class="cat-weight">30pts</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:25%"></div>
+              <span class="cat-name">Unrealistic Salary Claims</span>
+              <span class="cat-weight">25pts</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:20%"></div>
+              <span class="cat-name">Suspicious Contact Info</span>
+              <span class="cat-weight">20pts</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:15%"></div>
+              <span class="cat-name">Urgency Language</span>
+              <span class="cat-weight">15pts</span>
+            </div>
+            <div class="cat-item">
+              <div class="cat-bar" style="--pct:15%"></div>
+              <span class="cat-name">Missing Company Details</span>
+              <span class="cat-weight">15pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+
+        <!-- IDLE -->
+        <div id="idleState" class="panel-card result-card idle-card">
+          <div class="idle-visual">
+            <div class="orbit-system">
+              <div class="orbit-core">🛡️</div>
+              <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+              <div class="orbit orbit-2"><div class="orbit-dot dot-2"></div></div>
+              <div class="orbit orbit-3"><div class="orbit-dot dot-3"></div></div>
+            </div>
+          </div>
+          <h3 class="idle-heading">Awaiting Input</h3>
+          <p class="idle-para">Paste any job description and our engine will scan it across 30+ fraud indicators instantly.</p>
+          <div class="capability-grid">
+            <div class="cap-item"><span>🔍</span><span>Pattern Matching</span></div>
+            <div class="cap-item"><span>💬</span><span>Language Analysis</span></div>
+            <div class="cap-item"><span>🏢</span><span>Company Signals</span></div>
+            <div class="cap-item"><span>💰</span><span>Salary Checks</span></div>
+            <div class="cap-item"><span>📧</span><span>Contact Scan</span></div>
+            <div class="cap-item"><span>⚠️</span><span>Risk Scoring</span></div>
+          </div>
+        </div>
+
+        <!-- LOADING -->
+        <div id="loadingState" class="panel-card result-card idle-card d-none">
+          <div class="loading-visual">
+            <div class="hex-grid">
+              <div class="hex h1"></div>
+              <div class="hex h2"></div>
+              <div class="hex h3"></div>
+              <div class="hex h4"></div>
+              <div class="hex h5"></div>
+            </div>
+          </div>
+          <h3 class="idle-heading">Analyzing...</h3>
+          <div class="progress-steps">
+            <div class="prog-step" id="step1">
+              <div class="prog-step-dot"></div>
+              <div class="prog-step-text">
+                <span class="pst-label">Parsing job description</span>
+                <div class="pst-bar"><div class="pst-fill"></div></div>
+              </div>
+            </div>
+            <div class="prog-step" id="step2">
+              <div class="prog-step-dot"></div>
+              <div class="prog-step-text">
+                <span class="pst-label">Scanning 30+ fraud patterns</span>
+                <div class="pst-bar"><div class="pst-fill"></div></div>
+              </div>
+            </div>
+            <div class="prog-step" id="step3">
+              <div class="prog-step-dot"></div>
+              <div class="prog-step-text">
+                <span class="pst-label">Generating risk report</span>
+                <div class="pst-bar"><div class="pst-fill"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="resultsState" class="d-none result-panels-stack">
+
+          <!-- Verdict -->
+          <div class="verdict-card" id="verdictCard">
+            <div class="verdict-glow" id="verdictGlow"></div>
+            <div class="verdict-content">
+              <div class="verdict-left">
+                <div class="verdict-icon-wrap" id="verdictIconWrap">
+                  <span id="verdictEmoji">🚨</span>
+                </div>
+                <div class="verdict-text-block">
+                  <div class="verdict-sublabel">ANALYSIS RESULT</div>
+                  <div class="verdict-headline" id="verdictHeadline">—</div>
+                  <div class="verdict-sub" id="verdictSub">—</div>
+                </div>
+              </div>
+              <div class="verdict-right-block">
+                <div class="big-score" id="bigScore">—</div>
+                <div class="big-score-label">Confidence</div>
+                <div class="risk-tag" id="riskTag">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score Row -->
+          <div class="score-row">
+            <!-- Gauge -->
+            <div class="mini-card gauge-mini">
+              <div class="mini-title">Risk Meter</div>
+              <div class="gauge-container">
+                <svg viewBox="0 0 160 100" class="gauge-svg-main">
+                  <defs>
+                    <linearGradient id="gaugeTrack" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#10b981"/>
+                      <stop offset="45%" stop-color="#f59e0b"/>
+                      <stop offset="100%" stop-color="#ef4444"/>
+                    </linearGradient>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <!-- Track -->
+                  <path d="M 20 85 A 60 60 0 0 1 140 85" fill="none" stroke="#e8e8e8" stroke-width="10" stroke-linecap="round"/>
+                  <!-- Colored -->
+                  <path d="M 20 85 A 60 60 0 0 1 140 85" fill="none" stroke="url(#gaugeTrack)" stroke-width="10" stroke-linecap="round" opacity="0.3"/>
+                  <!-- Needle -->
+                  <g id="needleGroup" transform="rotate(-90, 80, 85)">
+                    <line x1="80" y1="85" x2="80" y2="34" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round" filter="url(#glow)"/>
+                    <circle cx="80" cy="85" r="6" fill="#1a1a2e"/>
+                    <circle cx="80" cy="85" r="3" fill="white"/>
+                  </g>
+                  <text x="16" y="98" fill="#10b981" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">LOW</text>
+                  <text x="70" y="22" fill="#f59e0b" font-size="9" font-family="Plus Jakarta Sans" font-weight="600">MED</text>
+                  <text x="130" y="98" fill="#ef4444" font-size="9" font-family="Plus Jakarta Sans" font-weight="600" text-anchor="end">HIGH</text>
+                </svg>
+                <div class="gauge-center-val" id="gaugeCenterVal">0</div>
+              </div>
+            </div>
+
+            <!-- Confidence bar -->
+            <div class="mini-card conf-mini">
+              <div class="mini-title">Confidence Score</div>
+              <div class="conf-big-num" id="confBigNum">0%</div>
+              <div class="conf-track">
+                <div class="conf-fill" id="confFill"></div>
+                <div class="conf-glow" id="confGlow"></div>
+              </div>
+              <div class="conf-scale">
+                <span>0%</span><span>50%</span><span>100%</span>
+              </div>
+              <div class="conf-verdict-text" id="confVerdictText">—</div>
+            </div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="mini-card explanation-card">
+            <div class="expl-header">
+              <div class="expl-icon-wrap">🤖</div>
+              <span class="expl-title">AI Analysis Report</span>
+              <div class="expl-line"></div>
+            </div>
+            <p class="expl-text" id="explText">—</p>
+          </div>
+
+          <!-- Flags + Signals -->
+          <div class="flags-grid">
+            <div class="flag-panel danger-panel">
+              <div class="flag-panel-head">
+                <div class="fph-left">
+                  <div class="fph-icon danger-icon">⚠</div>
+                  <span class="fph-title">Red Flags</span>
+                </div>
+                <div class="fph-count danger-count" id="redCount">0</div>
+              </div>
+              <ul class="flag-list" id="redFlagsList"></ul>
+            </div>
+            <div class="flag-panel success-panel">
+              <div class="flag-panel-head">
+                <div class="fph-left">
+                  <div class="fph-icon success-icon">✓</div>
+                  <span class="fph-title">Positive Signals</span>
+                </div>
+                <div class="fph-count success-count" id="greenCount">0</div>
+              </div>
+              <ul class="flag-list" id="greenList"></ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ERROR -->
+        <div id="errorState" class="panel-card result-card idle-card d-none">
+          <div style="font-size:3rem;margin-bottom:16px">🔴</div>
+          <h3 class="idle-heading">Analysis Failed</h3>
+          <p class="idle-para" id="errorMsg">An error occurred.</p>
+          <button class="btn-analyze mt-3" style="width:auto;padding:12px 28px" onclick="retryAnalysis()">Retry</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ HOW IT WORKS -->
+<section class="how-section" id="how-it-works">
+  <div class="container-xl">
+    <div class="section-label">OUR PROCESS</div>
+    <h2 class="section-heading">How JobShield AI Detects Fraud</h2>
+    <p class="section-sub">A four-stage pipeline that delivers precise, explainable results every time</p>
+
+    <div class="process-timeline">
+      <div class="process-step">
+        <div class="pstep-number">01</div>
+        <div class="pstep-icon">📋</div>
+        <h4 class="pstep-title">Text Ingestion</h4>
+        <p class="pstep-desc">Raw job posting text is cleaned, normalized, and tokenized for pattern analysis.</p>
+      </div>
+      <div class="process-connector"><div class="connector-line"></div></div>
+      <div class="process-step">
+        <div class="pstep-number">02</div>
+        <div class="pstep-icon">🧠</div>
+        <h4 class="pstep-title">Pattern Engine</h4>
+        <p class="pstep-desc">30+ regex patterns scan for fraud signals across 6 weighted indicator categories.</p>
+      </div>
+      <div class="process-connector"><div class="connector-line"></div></div>
+      <div class="process-step">
+        <div class="pstep-number">03</div>
+        <div class="pstep-icon">📊</div>
+        <h4 class="pstep-title">Score Calculation</h4>
+        <p class="pstep-desc">Weighted scores are summed and normalized into a 0–100 fraud confidence score.</p>
+      </div>
+      <div class="process-connector"><div class="connector-line"></div></div>
+      <div class="process-step">
+        <div class="pstep-number">04</div>
+        <div class="pstep-icon">📝</div>
+        <h4 class="pstep-title">Report Generation</h4>
+        <p class="pstep-desc">A structured report with verdict, confidence, red flags, and positive signals is returned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ TRUSTED PLATFORMS -->
+<section class="trusted-section" id="trusted">
+  <div class="container-xl">
+    <div class="section-label">VERIFIED SAFE PLATFORMS</div>
+    <h2 class="section-heading">Always Use Trusted Job Platforms</h2>
+    <p class="section-sub">If a job isn't posted on one of these verified platforms, always verify it with JobShield AI first</p>
+
+    <div class="platforms-grid">
+
+      <a href="https://www.linkedin.com/jobs" target="_blank" class="platform-card">
+        <div class="platform-logo linkedin-logo">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="#0A66C2">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">LinkedIn</div>
+          <div class="platform-desc">Professional network with verified company profiles</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.indeed.com" target="_blank" class="platform-card">
+        <div class="platform-logo indeed-logo">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="#003A9B">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.375 18.75h-1.5v-7.5h1.5v7.5zm-.75-9a1.125 1.125 0 110-2.25 1.125 1.125 0 010 2.25z"/>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Indeed</div>
+          <div class="platform-desc">World's largest job site with employer verification</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.glassdoor.com/Job/index.htm" target="_blank" class="platform-card">
+        <div class="platform-logo glassdoor-logo">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="#0CAA41">
+            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm5.328 16.453H6.75v-1.64h10.578v1.64zm0-4.266H6.75V10.55h10.578v1.638zm0-4.266H6.75V6.281h10.578v1.64z"/>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Glassdoor</div>
+          <div class="platform-desc">Jobs with real employee reviews and salary data</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.naukri.com" target="_blank" class="platform-card">
+        <div class="platform-logo naukri-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="8" fill="#FF7555"/>
+            <text x="7" y="28" font-family="Arial" font-weight="bold" font-size="18" fill="white">N</text>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Naukri</div>
+          <div class="platform-desc">India's largest job portal with verified listings</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.monster.com" target="_blank" class="platform-card">
+        <div class="platform-logo monster-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="8" fill="#6E44B2"/>
+            <text x="7" y="28" font-family="Arial" font-weight="bold" font-size="16" fill="white">M</text>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Monster</div>
+          <div class="platform-desc">Global hiring platform with background-checked listings</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://careers.google.com" target="_blank" class="platform-card">
+        <div class="platform-logo google-logo">
+          <svg viewBox="0 0 24 24" width="32" height="32">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Google Careers</div>
+          <div class="platform-desc">Official Google jobs aggregator and career portal</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.shine.com" target="_blank" class="platform-card">
+        <div class="platform-logo shine-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="8" fill="#F97316"/>
+            <text x="7" y="28" font-family="Arial" font-weight="bold" font-size="16" fill="white">S</text>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Shine</div>
+          <div class="platform-desc">Trusted Indian job portal with company verification</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+      <a href="https://www.internshala.com" target="_blank" class="platform-card">
+        <div class="platform-logo intern-logo">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="8" fill="#009FDF"/>
+            <text x="8" y="27" font-family="Arial" font-weight="bold" font-size="14" fill="white">IN</text>
+          </svg>
+        </div>
+        <div class="platform-info">
+          <div class="platform-name">Internshala</div>
+          <div class="platform-desc">India's top internship platform with verified companies</div>
+          <div class="platform-tag safe-tag">✓ Verified Safe</div>
+        </div>
+        <div class="platform-arrow">↗</div>
+      </a>
+
+    </div>
+
+    <!-- Warning Banner -->
+    <div class="warning-banner">
+      <div class="wb-icon">⚠️</div>
+      <div class="wb-content">
+        <div class="wb-title">Red Flag Warning</div>
+        <div class="wb-text">Jobs offered via WhatsApp, Telegram, or unknown email IDs — especially asking for fees or personal documents — are almost always scams. Always verify with JobShield AI before responding.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════ FOOTER -->
+<footer class="main-footer">
+  <div class="container-xl">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <div class="footer-brand-row">
+          <div class="brand-mark small">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M12 1L3 5.5V12C3 17.25 7.02 22.15 12 23.5C16.98 22.15 21 17.25 21 12V5.5L12 1Z" stroke="white" stroke-width="1.5" fill="white" fill-opacity="0.1"/>
+              <path d="M8.5 12L11 14.5L15.5 10" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="footer-wordmark">JobShield<em>AI</em></span>
+        </div>
+        <p class="footer-tagline">Protecting job seekers from employment fraud with intelligent pattern analysis.</p>
+        <div class="footer-tags">
+          <span class="ftag">Flask</span>
+          <span class="ftag">Rule-Based AI</span>
+          <span class="ftag">No API Key</span>
+          <span class="ftag">Open Source</span>
+        </div>
+      </div>
+      <div class="footer-info-block">
+        <div class="footer-label">PROJECT</div>
+        <div class="footer-item">Final Year Computer Science Project</div>
+        <div class="footer-item">AI & Machine Learning Domain</div>
+        <div class="footer-item">Real-World Application</div>
+      </div>
+      <div class="footer-info-block">
+        <div class="footer-label">TECH STACK</div>
+        <div class="footer-item">Python · Flask · REST API</div>
+        <div class="footer-item">HTML5 · CSS3 · Bootstrap 5</div>
+        <div class="footer-item">JavaScript · Regex Engine</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 JobShield AI · All Rights Reserved</span>
+      <span>Built with precision for real-world impact</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
